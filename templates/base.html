@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Removed inline styles for unified design. All styles are now in static/style.css -->
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <h1>Task Manager</h1>
+        <div>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('calendar') }}">Calendar</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+            <select id="theme-selector" style="margin-left:2em;padding:0.3em 1em;border-radius:6px;font-size:1em;">
+                <option value="default">🌈 Default</option>
+                <option value="dark">🌙 Dark</option>
+                <option value="light">☀️ Light</option>
+                <option value="custom">🎨 Custom</option>
+            </select>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selector = document.getElementById('theme-selector');
+            selector.addEventListener('change', function() {
+                document.body.classList.remove('dark-mode', 'light-mode', 'custom-mode');
+                if (this.value === 'dark') document.body.classList.add('dark-mode');
+                else if (this.value === 'light') document.body.classList.add('light-mode');
+                else if (this.value === 'custom') document.body.classList.add('custom-mode');
+            });
+        });
+    </script>
+
+    <!-- Flash Messages -->
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-info" style="background:#222;color:#fff;border-radius:8px;padding:1rem;">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Content from child templates -->
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Dark Mode Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggle = document.getElementById('darkModeToggle');
+            var dark = localStorage.getItem('darkMode') === 'true';
+
+            function setDarkMode(on) {
+                document.body.classList.toggle('dark-mode', on);
+                localStorage.setItem('darkMode', on);
+                toggle.textContent = on ? '☀️ Light Mode' : '🌙 Dark Mode';
+            }
+
+            setDarkMode(dark);
+
+            toggle.addEventListener('click', function() {
+                dark = !dark;
+                setDarkMode(dark);
+            });
+        });
+    </script>
+</body>
+</html>

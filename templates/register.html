@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="color:#e50914;">Register</h2>
+<form method="POST" style="max-width:400px;margin:auto;display:flex;flex-direction:column;gap:1.2rem;background:#222;padding:2.5rem 2rem 2rem 2rem;border-radius:14px;box-shadow:0 4px 24px rgba(0,0,0,0.7);">
+    <input type="text" name="username" placeholder="Username" required style="padding:0.9rem 1rem;border-radius:8px;border:none;font-size:1.15rem;background:#181818;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.2);">
+    <input type="password" name="password" placeholder="Password" required style="padding:0.9rem 1rem;border-radius:8px;border:none;font-size:1.15rem;background:#181818;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.2);">
+    <button class="btn" type="submit" style="padding:0.9rem 1rem;font-size:1.15rem;border-radius:8px;">Register</button>
+    <p style="margin-top:1rem;text-align:center;font-size:1.05em;">Already have an account? <a href="{{ url_for('login') }}" style="color:#e50914;">Login</a></p>
+</form>
+{% endblock %}
